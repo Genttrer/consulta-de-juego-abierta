@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consulta de Juego Abierta</title>
+  <style>
+    :root {
+      --bg: #090b16;
+      --panel: #12172b;
+      --panel-2: #19213d;
+      --text: #f5f7ff;
+      --muted: #9aa6cc;
+      --cyan: #18f2d8;
+      --violet: #9b5cff;
+      --coral: #ff5c8a;
+      --amber: #ffb84d;
+      --border: rgba(255, 255, 255, 0.11);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(155, 92, 255, 0.24), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(24, 242, 216, 0.18), transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(255, 92, 138, 0.16), transparent 48%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: rgba(18, 23, 43, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.3px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--coral));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(24, 242, 216, 0.12);
+      border: 1px solid rgba(24, 242, 216, 0.35);
+      color: var(--cyan);
+    }
+
+    .status-pill.err {
+      background: rgba(255, 92, 138, 0.15);
+      border-color: rgba(255, 92, 138, 0.45);
+      color: #ff9cb8;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .card {
+      background: linear-gradient(160deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+      box-shadow: 0 12px 28px rgba(24, 242, 216, 0.12);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(155, 92, 255, 0.22);
+      color: #d6beff;
+      margin-bottom: 10px;
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .session {
+      display: none;
+      margin-top: 18px;
+      background: rgba(18, 23, 43, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+    }
+
+    .session.active { display: block; }
+
+    .session-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #070913;
+    }
+
+    .btn-coral {
+      background: linear-gradient(135deg, var(--coral), var(--amber));
+      color: #070913;
+    }
+
+    .objective {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(155, 92, 255, 0.14);
+      border-left: 4px solid var(--violet);
+      font-size: 0.92rem;
+    }
+
+    .meters {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .meter {
+      background: rgba(9, 11, 22, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .fill-trust { background: var(--cyan); }
+    .fill-tension { background: var(--coral); }
+    .fill-patience { background: var(--amber); }
+
+    .stage {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 18px;
+      border-radius: 20px;
+      background: radial-gradient(circle at center, rgba(24, 242, 216, 0.1), rgba(9, 11, 22, 0.72));
+      border: 1px solid var(--border);
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 28px;
+      display: grid;
+      place-items: center;
+      font-size: 2.8rem;
+      background: linear-gradient(145deg, rgba(155, 92, 255, 0.35), rgba(24, 242, 216, 0.25));
+      border: 2px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .bubble {
+      max-width: 680px;
+      width: 100%;
+      background: #f6f8ff;
+      color: #0e1326;
+      padding: 14px 18px;
+      border-radius: 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .log {
+      margin-top: 14px;
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .msg {
+      padding: 10px 13px;
+      border-radius: 13px;
+      font-size: 0.9rem;
+      line-height: 1.35;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: rgba(24, 242, 216, 0.16);
+      border: 1px solid rgba(24, 242, 216, 0.35);
+    }
+
+    .msg.model {
+      align-self: flex-start;
+      background: rgba(155, 92, 255, 0.18);
+      border: 1px solid rgba(155, 92, 255, 0.35);
+    }
+
+    .composer {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .composer input {
+      flex: 1;
+      min-width: 200px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(9, 11, 22, 0.85);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .error-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 92, 138, 0.14);
+      border: 1px solid rgba(255, 92, 138, 0.4);
+      color: #ffb3c9;
+      font-size: 0.82rem;
+      word-break: break-word;
+      display: none;
+    }
+
+    .footer-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <h1>Consulta de Juego Abierta</h1>
+        <p>Simulación terapéutica interactiva · Elige un caso para empezar</p>
+      </div>
+      <div id="apiStatus" class="status-pill">Listo para conectar</div>
+    </div>
+
+    <div id="caseGrid" class="grid"></div>
+
+    <section id="sessionView" class="session">
+      <div class="session-head">
+        <div>
+          <h2 id="patientTitle" style="margin:0;"></h2>
+          <small id="patientSub" style="color:var(--muted);"></small>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button id="voiceToggle" class="btn btn-ghost" type="button">Voz: ON</button>
+          <button id="backBtn" class="btn btn-ghost" type="button">Cambiar caso</button>
+        </div>
+      </div>
+
+      <div id="objectiveBox" class="objective"></div>
+
+      <div class="meters">
+        <div class="meter">
+          <div class="meter-label"><span>Confianza</span><span id="trustVal">0%</span></div>
+          <div class="bar"><div id="trustBar" class="fill fill-trust"></div></div>
+        </div>
+        <div class="meter">
+          <div class="meter-label"><span>Tensión</span><span id="tensionVal">10%</span></div>
+          <div class="bar"><div id="tensionBar" class="fill fill-tension"></div></div>
+        </div>
+        <div class="meter">
+          <div class="meter-label"><span>Paciencia</span><span id="patienceVal">45s</span></div>
+          <div class="bar"><div id="patienceBar" class="fill fill-patience"></div></div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div id="avatar" class="avatar">🎹</div>
+        <div id="bubble" class="bubble">...</div>
+      </div>
+
+      <div id="errorBox" class="error-box"></div>
+      <div id="log" class="log"></div>
+
+      <form id="chatForm" class="composer">
+        <input id="msgInput" type="text" placeholder="Escribe tu intervención terapéutica..." autocomplete="off" />
+        <button id="micBtn" class="btn btn-coral" type="button" title="Hablar">🎙️</button>
+        <button id="sendBtn" class="btn btn-primary" type="submit">Enviar</button>
+      </form>
+
+      <div class="footer-tools">
+        <span id="outcomeBanner">Sesión activa</span>
+        <div style="display:flex; gap:10px;">
+          <button id="forceResolve" class="btn btn-ghost" type="button">Cerrar caso</button>
+          <button id="forceAbandon" class="btn btn-ghost" type="button">Forzar salida</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const PATIENTS = [
+      {
+        id: "vera",
+        emoji: "🎹",
+        tag: "Escena · Música",
+        name: "Vera",
+        title: "La Pianista Muda",
+        superficial: "Solo toca notas si nadie está en la habitación.",
+        secret: "Prometió no volver a actuar tras el abucheo en el que su padre no la defendió.",
+        objective: "Que acepte tocar una pieza corta con la puerta entreabierta sin exigir que te vayas.",
+        opening: "Si te quedas mirando las teclas, no va a salir ni un acorde."
+      },
+      {
+        id: "tomas",
+        emoji: "🕰️",
+        tag: "Escena · Tiempo",
+        name: "Tomás",
+        title: "El Relojero sin Mañana",
+        superficial: "Atrasa todos los relojes de su casa diez minutos.",
+        secret: "Intenta revivir la última conversación de paz con su hermana antes de mudarse.",
+        objective: "Que reconozca qué conversación está intentando retener.",
+        opening: "Son las once y cincuenta... otra vez. Mejor no corras el minutero."
+      },
+      {
+        id: "nadia",
+        emoji: "📷",
+        tag: "Escena · Imagen",
+        name: "Nadia",
+        title: "La Fotógrafa de Espaldas",
+        superficial: "Se niega a fotografiar rostros desde hace un año.",
+        secret: "Borró por error la última foto de su abuela y siente culpa por no haberla mirado de frente.",
+        objective: "Que hable de la culpa detrás del objetivo sin sentirse juzgada.",
+        opening: "Las espaldas no decepcionan a nadie. Los rostros piden demasiado."
+      },
+      {
+        id: "dario",
+        emoji: "🛸",
+        tag: "Escena · Vértigo",
+        name: "Darío",
+        title: "El Astronauta del Sótano",
+        superficial: "Asegura que el suelo de su edificio perdió la gravedad.",
+        secret: "Tras un despido inesperado, anclarse al suelo le da pánico porque siente que perdió el rumbo.",
+        objective: "Que nombre la pérdida real sin ridiculizar su metáfora.",
+        opening: "Agárrate a la mesa. Si sueltas, te vas directo al techo."
+      },
+      {
+        id: "elena",
+        emoji: "🤫",
+        tag: "Escena · Voz",
+        name: "Elena",
+        title: "La Heredera del Silencio",
+        superficial: "Solo habla en susurros desde que ganó un premio literario.",
+        secret: "Teme que su voz real suene pretenciosa y aleje a sus amigos de siempre.",
+        objective: "Que pruebe a subir el volumen en una frase honesta.",
+        opening: "Shhh... si hablo alto, parece que me creo algo."
+      },
+      {
+        id: "hugo",
+        emoji: "✉️",
+        tag: "Escena · Cartas",
+        name: "Hugo",
+        title: "El Cartero sin Destino",
+        superficial: "Guarda trescientas cartas sin repartir en su trastero.",
+        secret: "Muchas son disculpas que nunca se atrevió a firmar cuando se separó de su socio.",
+        objective: "Que elija qué hacer con al menos una carta.",
+        opening: "No están perdidas. Solo están... esperando el momento."
+      }
+    ];
+
+    const state = {
+      patient: null,
+      trust: 0,
+      tension: 10,
+      patience: 45,
+      history: [],
+      voiceEnabled: true,
+      busy: false,
+      ended: false,
+      timer: null
+    };
+
+    const gridEl = document.getElementById("caseGrid");
+    const sessionEl = document.getElementById("sessionView");
+    const apiStatusEl = document.getElementById("apiStatus");
+    const errorBoxEl = document.getElementById("errorBox");
+    const logEl = document.getElementById("log");
+    const bubbleEl = document.getElementById("bubble");
+    const msgInput = document.getElementById("msgInput");
+    const outcomeBanner = document.getElementById("outcomeBanner");
+
+    function setStatus(text, isError = false) {
+      apiStatusEl.textContent = text;
+      apiStatusEl.classList.toggle("err", isError);
+    }
+
+    function showError(msg) {
+      if (!msg) {
+        errorBoxEl.style.display = "none";
+        errorBoxEl.textContent = "";
+        return;
+      }
+      errorBoxEl.style.display = "block";
+      errorBoxEl.textContent = msg;
+    }
+
+    function renderMeters() {
+      state.trust = Math.max(0, Math.min(100, state.trust));
+      state.tension = Math.max(0, Math.min(100, state.tension));
+      state.patience = Math.max(0, Math.min(60, state.patience));
+
+      document.getElementById("trustVal").textContent = `${state.trust}%`;
+      document.getElementById("tensionVal").textContent = `${state.tension}%`;
+      document.getElementById("patienceVal").textContent = `${state.patience}s`;
+
+      document.getElementById("trustBar").style.width = `${state.trust}%`;
+      document.getElementById("tensionBar").style.width = `${state.tension}%`;
+      document.getElementById("patienceBar").style.width = `${(state.patience / 60) * 100}%`;
+    }
+
+    function speak(text) {
+      if (!state.voiceEnabled || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "es-ES";
+      utter.rate = 0.98;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function appendLog(role, text) {
+      const div = document.createElement("div");
+      div.className = `msg ${role}`;
+      div.textContent = text;
+      logEl.appendChild(div);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function finishSession(mode, note) {
+      state.ended = true;
+      clearInterval(state.timer);
+      msgInput.disabled = true;
+      document.getElementById("sendBtn").disabled = true;
+      outcomeBanner.textContent = mode === "resolved"
+        ? `Caso resuelto · ${note}`
+        : `Sesión cerrada · ${note}`;
+    }
+
+    function startTimer() {
+      clearInterval(state.timer);
+      state.timer = setInterval(() => {
+        if (state.ended || state.busy) return;
+        state.patience -= 1;
+        renderMeters();
+        if (state.patience <= 0) {
+          finishSession("abandoned", "se agotó el tiempo de consulta");
+        }
+      }, 1000);
+    }
+
+    function openCase(patient) {
+      state.patient = patient;
+      state.trust = 0;
+      state.tension = 10;
+      state.patience = 45;
+      state.history = [{ role: "model", text: patient.opening }];
+      state.ended = false;
+      state.busy = false;
+
+      msgInput.disabled = false;
+      document.getElementById("sendBtn").disabled = false;
+      outcomeBanner.textContent = "Sesión activa";
+      showError("");
+
+      document.getElementById("avatar").textContent = patient.emoji;
+      document.getElementById("patientTitle").textContent = `${patient.name} · ${patient.title}`;
+      document.getElementById("patientSub").textContent = patient.superficial;
+      document.getElementById("objectiveBox").innerHTML = `<strong>Objetivo:</strong> ${patient.objective}`;
+
+      bubbleEl.textContent = patient.opening;
+      logEl.innerHTML = "";
+      appendLog("model", patient.opening);
+      renderMeters();
+
+      gridEl.style.display = "none";
+      sessionEl.classList.add("active");
+      startTimer();
+      msgInput.focus();
+    }
+
+    async function sendMessage(text) {
+      const clean = text.trim();
+      if (!clean || state.busy || state.ended || !state.patient) return;
+
+      state.busy = true;
+      showError("");
+      appendLog("user", clean);
+      state.history.push({ role: "user", text: clean });
+      msgInput.value = "";
+      bubbleEl.textContent = "Pensando...";
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            patient: state.patient,
+            message: clean,
+            history: state.history,
+            state: {
+              trust: state.trust,
+              tension: state.tension,
+              patience: state.patience
+            }
+          })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          setStatus(`Error API ${res.status}`, true);
+          showError(`API ${res.status}: ${typeof data.error === "string" ? data.error : JSON.stringify(data)}`);
+          bubbleEl.textContent = state.history[state.history.length - 2]?.text || "...";
+          return;
+        }
+
+        const reply = data.reply || "...";
+        setStatus(`Gemini conectado · ${data.model || "ok"}`, false);
+        bubbleEl.textContent = reply;
+        appendLog("model", reply);
+        state.history.push({ role: "model", text: reply });
+
+        state.trust += Number(data.trustDelta) || 0;
+        state.tension += Number(data.tensionDelta) || 0;
+        state.patience = Math.max(0, state.patience - 2);
+        renderMeters();
+        speak(reply);
+
+        if (data.resolved || state.trust >= 80) {
+          finishSession("resolved", "vínculo terapéutico alcanzado");
+        } else if (data.abandoned || state.tension >= 90) {
+          finishSession("abandoned", "la tensión superó el límite");
+        }
+      } catch (err) {
+        setStatus("Error de red", true);
+        showError(err?.message || "No se pudo contactar con /api/chat");
+      } finally {
+        state.busy = false;
+      }
+    }
+
+    function renderGrid() {
+      gridEl.innerHTML = "";
+      for (const p of PATIENTS) {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <span class="badge">${p.emoji} ${p.tag}</span>
+          <h2>${p.name} · ${p.title}</h2>
+          <p>${p.superficial}</p>
+        `;
+        card.addEventListener("click", () => openCase(p));
+        gridEl.appendChild(card);
+      }
+    }
+
+    document.getElementById("chatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendMessage(msgInput.value);
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      clearInterval(state.timer);
+      window.speechSynthesis?.cancel();
+      sessionEl.classList.remove("active");
+      gridEl.style.display = "grid";
+    });
+
+    document.getElementBy
