@@ -15,7 +15,7 @@
       --violet: #9b5cff;
       --coral: #ff5c8a;
       --amber: #ffb84d;
-      --border: rgba(255, 255, 255, 0.11);
+      --border: rgba(255, 255, 255, 0.12);
     }
 
     * { box-sizing: border-box; }
@@ -32,299 +32,150 @@
       min-height: 100vh;
     }
 
-    .app {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 20px 16px 40px;
-    }
+    .app { max-width: 960px; margin: 0 auto; padding: 18px 14px 44px; }
 
     .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 18px;
-      background: rgba(18, 23, 43, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      backdrop-filter: blur(10px);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 14px 16px; border-radius: 18px;
+      background: rgba(18, 23, 43, 0.9); border: 1px solid var(--border);
     }
-
     .brand h1 {
-      margin: 0;
-      font-size: 1.25rem;
-      letter-spacing: 0.3px;
+      margin: 0; font-size: 1.25rem;
       background: linear-gradient(90deg, var(--cyan), var(--violet), var(--coral));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-
-    .brand p {
-      margin: 2px 0 0;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    .brand p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
 
     .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      background: rgba(24, 242, 216, 0.12);
-      border: 1px solid rgba(24, 242, 216, 0.35);
-      color: var(--cyan);
+      padding: 7px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      background: rgba(24, 242, 216, 0.14); border: 1px solid rgba(24, 242, 216, 0.4); color: var(--cyan);
     }
-
     .status-pill.err {
-      background: rgba(255, 92, 138, 0.15);
-      border-color: rgba(255, 92, 138, 0.45);
-      color: #ff9cb8;
+      background: rgba(255, 92, 138, 0.18); border: 1px solid rgba(255, 92, 138, 0.5); color: #ff9cb8;
     }
 
     .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-top: 18px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px; margin-top: 16px;
     }
-
     .card {
       background: linear-gradient(160deg, var(--panel), var(--panel-2));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      border: 1px solid var(--border); border-radius: 18px; padding: 16px; cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--cyan);
-      box-shadow: 0 12px 28px rgba(24, 242, 216, 0.12);
+    .card:hover { transform: translateY(-3px); border-color: var(--cyan); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
+    .emoji-box { font-size: 1.5rem; }
+    .pills { display: flex; gap: 6px; align-items: center; }
+    .gender-pill {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: rgba(155, 92, 255, 0.2); color: #d8c4ff; border: 1px solid rgba(155, 92, 255, 0.4);
     }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(155, 92, 255, 0.22);
-      color: #d6beff;
-      margin-bottom: 10px;
+    .time-pill {
+      font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: rgba(255, 184, 77, 0.16); color: var(--amber); border: 1px solid rgba(255, 184, 77, 0.35);
     }
+    .card h2 { margin: 0 0 4px; font-size: 1.05rem; }
+    .card .meta { font-size: 0.82rem; color: var(--cyan); margin-bottom: 6px; font-weight: 600; }
+    .card p { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.35; }
 
-    .card h2 {
-      margin: 0 0 6px;
-      font-size: 1.1rem;
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.4;
-    }
-
-    .session {
-      display: none;
-      margin-top: 18px;
-      background: rgba(18, 23, 43, 0.92);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 18px;
-    }
-
+    .session { display: none; margin-top: 16px; }
     .session.active { display: block; }
 
-    .session-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+    .session-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border-radius: 16px; background: var(--panel); border: 1px solid var(--border);
     }
+    .session-title { display: flex; align-items: center; gap: 10px; font-weight: 700; }
 
     .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.9rem;
+      border: none; border-radius: 12px; padding: 10px 14px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
     }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), var(--violet));
-      color: #070913;
-    }
-
-    .btn-coral {
-      background: linear-gradient(135deg, var(--coral), var(--amber));
-      color: #070913;
-    }
+    .btn-ghost { background: rgba(255,255,255,0.09); color: var(--text); }
+    .btn-primary { background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #070913; }
 
     .objective {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(155, 92, 255, 0.14);
-      border-left: 4px solid var(--violet);
-      font-size: 0.92rem;
+      margin-top: 10px; padding: 12px 14px; border-radius: 14px;
+      background: rgba(255, 184, 77, 0.12); border: 1px solid rgba(255, 184, 77, 0.35); font-size: 0.9rem;
     }
+    .objective .warn { display: block; color: #ff9cb8; margin-top: 4px; font-size: 0.84rem; }
 
-    .meters {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 14px;
+    .meters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .meter { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; }
+    .meter-head { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; }
+    .track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+    .fill { height: 100%; width: 0%; transition: width 0.25s ease; }
+    .fill.trust { background: var(--cyan); }
+    .fill.tension { background: var(--coral); }
+    .fill.patience { background: var(--amber); }
+
+    .room {
+      margin-top: 12px; border-radius: 22px; padding: 16px 14px 18px;
+      background: radial-gradient(circle at 50% 25%, rgba(155,92,255,0.22), rgba(9,11,22,0.92));
+      border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 12px;
     }
-
-    .meter {
-      background: rgba(9, 11, 22, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-    }
-
-    .meter-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .bar {
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.09);
-      overflow: hidden;
-    }
-
-    .fill {
-      height: 100%;
-      width: 0%;
-      transition: width 0.25s ease;
-    }
-
-    .fill-trust { background: var(--cyan); }
-    .fill-tension { background: var(--coral); }
-    .fill-patience { background: var(--amber); }
-
-    .stage {
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      padding: 18px;
-      border-radius: 20px;
-      background: radial-gradient(circle at center, rgba(24, 242, 216, 0.1), rgba(9, 11, 22, 0.72));
-      border: 1px solid var(--border);
-    }
-
-    .avatar {
-      width: 96px;
-      height: 96px;
-      border-radius: 28px;
-      display: grid;
-      place-items: center;
-      font-size: 2.8rem;
-      background: linear-gradient(145deg, rgba(155, 92, 255, 0.35), rgba(24, 242, 216, 0.25));
-      border: 2px solid rgba(255, 255, 255, 0.18);
-    }
-
     .bubble {
-      max-width: 680px;
-      width: 100%;
-      background: #f6f8ff;
-      color: #0e1326;
-      padding: 14px 18px;
-      border-radius: 18px;
-      font-size: 1rem;
-      font-weight: 600;
-      text-align: center;
+      width: 100%; max-width: 640px; background: #f6f8ff; color: #0e1326;
+      padding: 14px 16px; border-radius: 18px; font-weight: 600; font-size: 1rem; text-align: center;
     }
 
-    .log {
-      margin-top: 14px;
-      max-height: 220px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-right: 4px;
-    }
+    .char-svg { width: 300px; max-width: 100%; height: auto; transition: opacity 0.35s ease; }
+    .char-svg.gone { opacity: 0.12; }
+    .head-group { transform-origin: 140px 92px; }
+    .talking .head-group { animation: bob 0.45s ease-in-out infinite alternate; }
+    .talking .mouth { animation: talk 0.22s steps(2) infinite; }
+    .blink { transform-origin: center; animation: blink 4.2s infinite; }
+    .sweat { opacity: 0; }
+    .stressed .sweat { opacity: 1; animation: sweatDrop 1.4s infinite; }
 
-    .msg {
-      padding: 10px 13px;
-      border-radius: 13px;
-      font-size: 0.9rem;
-      line-height: 1.35;
-    }
+    @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+    @keyframes talk { from { ry: 3; } to { ry: 10; } }
+    @keyframes blink { 0%,95%,100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+    @keyframes sweatDrop { 0% { transform: translateY(0); opacity: .9; } 100% { transform: translateY(14px); opacity: 0; } }
 
-    .msg.user {
-      align-self: flex-end;
-      background: rgba(24, 242, 216, 0.16);
-      border: 1px solid rgba(24, 242, 216, 0.35);
-    }
-
-    .msg.model {
-      align-self: flex-start;
-      background: rgba(155, 92, 255, 0.18);
-      border: 1px solid rgba(155, 92, 255, 0.35);
-    }
-
-    .composer {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-      flex-wrap: wrap;
-    }
-
+    .composer { display: flex; gap: 8px; margin-top: 12px; }
     .composer input {
-      flex: 1;
-      min-width: 200px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(9, 11, 22, 0.85);
-      color: var(--text);
-      font-size: 0.95rem;
+      flex: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--text); font-size: 0.95rem;
     }
+
+    .speech-dock {
+      margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 20px;
+    }
+    .mic-btn {
+      width: 82px; height: 82px; border-radius: 50%; border: 4px solid rgba(24,242,216,0.35);
+      background: linear-gradient(145deg, var(--violet), var(--coral)); color: #fff; font-size: 2rem; cursor: pointer;
+    }
+    .mic-btn.listening { box-shadow: 0 0 0 10px rgba(24,242,216,0.22); }
+    .round-btn {
+      width: 52px; height: 52px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--text); font-size: 1.2rem; cursor: pointer;
+    }
+
+    .demo-row {
+      margin-top: 12px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.84rem; color: var(--muted); flex-wrap: wrap; gap: 8px;
+    }
+    .demo-row button { background: none; border: none; color: var(--cyan); text-decoration: underline; cursor: pointer; font-size: 0.84rem; }
 
     .error-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(255, 92, 138, 0.14);
-      border: 1px solid rgba(255, 92, 138, 0.4);
-      color: #ffb3c9;
-      font-size: 0.82rem;
-      word-break: break-word;
-      display: none;
+      margin-top: 10px; padding: 10px 12px; border-radius: 12px; display: none;
+      background: rgba(255,92,138,0.16); border: 1px solid rgba(255,92,138,0.45); color: #ffb3c9; font-size: 0.83rem;
     }
 
-    .footer-tools {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-      font-size: 0.85rem;
-      color: var(--muted);
+    .modal {
+      position: fixed; inset: 0; background: rgba(6,8,18,0.82); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 30;
     }
+    .modal.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 380px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 22px; padding: 26px 20px; text-align: center;
+    }
+    .grade { font-size: 4.5rem; font-weight: 900; line-height: 1; margin-bottom: 8px; }
+    .grade.fail { color: var(--coral); }
+    .grade.pass { color: var(--cyan); }
+    .modal-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
   </style>
 </head>
 <body>
@@ -332,7 +183,7 @@
     <div class="topbar">
       <div class="brand">
         <h1>Consulta de Juego Abierta</h1>
-        <p>Simulación terapéutica interactiva · Elige un caso para empezar</p>
+        <p>Elige a tu paciente de esta noche. Cada uno esconde algo.</p>
       </div>
       <div id="apiStatus" class="status-pill">Listo para conectar</div>
     </div>
@@ -340,203 +191,243 @@
     <div id="caseGrid" class="grid"></div>
 
     <section id="sessionView" class="session">
-      <div class="session-head">
-        <div>
-          <h2 id="patientTitle" style="margin:0;"></h2>
-          <small id="patientSub" style="color:var(--muted);"></small>
+      <div class="session-bar">
+        <div class="session-title">
+          <button id="backBtn" class="btn btn-ghost" type="button">✕</button>
+          <span id="patientHeader"></span>
         </div>
-        <div style="display:flex; gap:8px;">
-          <button id="voiceToggle" class="btn btn-ghost" type="button">Voz: ON</button>
-          <button id="backBtn" class="btn btn-ghost" type="button">Cambiar caso</button>
-        </div>
+        <button id="voiceBtn" class="btn btn-ghost" type="button">🔊 Voz ON</button>
       </div>
 
       <div id="objectiveBox" class="objective"></div>
 
       <div class="meters">
         <div class="meter">
-          <div class="meter-label"><span>Confianza</span><span id="trustVal">0%</span></div>
-          <div class="bar"><div id="trustBar" class="fill fill-trust"></div></div>
+          <div class="meter-head"><span>Confianza</span><span id="trustVal">0%</span></div>
+          <div class="track"><div id="trustBar" class="fill trust"></div></div>
         </div>
         <div class="meter">
-          <div class="meter-label"><span>Tensión</span><span id="tensionVal">10%</span></div>
-          <div class="bar"><div id="tensionBar" class="fill fill-tension"></div></div>
+          <div class="meter-head"><span>Tensión</span><span id="tensionVal">0%</span></div>
+          <div class="track"><div id="tensionBar" class="fill tension"></div></div>
         </div>
         <div class="meter">
-          <div class="meter-label"><span>Paciencia</span><span id="patienceVal">45s</span></div>
-          <div class="bar"><div id="patienceBar" class="fill fill-patience"></div></div>
+          <div class="meter-head"><span>Paciencia</span><span id="patienceVal">90s</span></div>
+          <div class="track"><div id="patienceBar" class="fill patience"></div></div>
         </div>
       </div>
 
-      <div class="stage">
-        <div id="avatar" class="avatar">🎹</div>
+      <div id="roomStage" class="room">
         <div id="bubble" class="bubble">...</div>
+        <svg id="charSvg" class="char-svg" viewBox="0 0 280 195" aria-hidden="true">
+          <!-- Lámpara y sofá -->
+          <rect x="24" y="42" width="14" height="98" rx="6" fill="#4338ca" opacity="0.45"/>
+          <polygon points="16,42 46,42 58,72 4,72" fill="#ffb84d"/>
+          <ellipse cx="31" cy="108" rx="44" ry="62" fill="#ffb84d" opacity="0.14"/>
+
+          <rect x="74" y="106" width="132" height="58" rx="18" fill="#ff5c8a"/>
+          <rect x="62" y="118" width="24" height="48" rx="10" fill="#e14674"/>
+          <rect x="194" y="118" width="24" height="48" rx="10" fill="#e14674"/>
+          <rect x="82" y="160" width="14" height="16" rx="4" fill="#1e293b"/>
+          <rect x="184" y="160" width="14" height="16" rx="4" fill="#1e293b"/>
+
+          <!-- Cuerpo y disfraz dinámico -->
+          <g id="avatarBody">
+            <rect id="outfitBody" x="114" y="116" width="52" height="46" rx="14" fill="#18f2d8"/>
+            <g id="outfitDetail"></g>
+
+            <g class="head-group">
+              <g id="backHair"></g>
+              <circle cx="140" cy="84" r="29" fill="#f1c29b"/>
+              <path id="hairShape" d="M111 82 C113 48, 167 48, 169 82 C160 66, 120 66, 111 82 Z" fill="#1f2937"/>
+              <g id="hatLayer"></g>
+              <circle class="blink" cx="129" cy="85" r="4.5" fill="#0f172a"/>
+              <circle class="blink" cx="151" cy="85" r="4.5" fill="#0f172a"/>
+              <ellipse class="mouth" cx="140" cy="100" rx="7" ry="4" fill="#0f172a"/>
+              <path class="sweat" d="M173 74 C177 81, 177 86, 173 88 C169 86, 169 81, 173 74 Z" fill="#38bdf8"/>
+            </g>
+          </g>
+        </svg>
       </div>
 
       <div id="errorBox" class="error-box"></div>
-      <div id="log" class="log"></div>
 
       <form id="chatForm" class="composer">
-        <input id="msgInput" type="text" placeholder="Escribe tu intervención terapéutica..." autocomplete="off" />
-        <button id="micBtn" class="btn btn-coral" type="button" title="Hablar">🎙️</button>
+        <input id="msgInput" type="text" placeholder="Escribe tu respuesta..." autocomplete="off" />
         <button id="sendBtn" class="btn btn-primary" type="submit">Enviar</button>
       </form>
 
-      <div class="footer-tools">
-        <span id="outcomeBanner">Sesión activa</span>
-        <div style="display:flex; gap:10px;">
-          <button id="forceResolve" class="btn btn-ghost" type="button">Cerrar caso</button>
-          <button id="forceAbandon" class="btn btn-ghost" type="button">Forzar salida</button>
+      <div class="speech-dock">
+        <button id="toggleTextBtn" class="round-btn" type="button" title="Foco texto">⌨️</button>
+        <button id="micBtn" class="mic-btn" type="button" title="Hablar">🎙️</button>
+        <button id="muteBtn" class="round-btn" type="button" title="Silenciar">🔇</button>
+      </div>
+
+      <div class="demo-row">
+        <span>Demo:</span>
+        <div style="display:flex; gap:12px;">
+          <button id="demoAbandon" type="button">forzar abandono</button>
+          <button id="demoResolve" type="button">forzar resuelta</button>
         </div>
       </div>
     </section>
   </div>
 
+  <div id="endModal" class="modal">
+    <div class="modal-card">
+      <div id="gradeText" class="grade fail">F</div>
+      <h2 id="endTitle" style="margin:0 0 6px;">SUSPENSO</h2>
+      <p id="endReason" style="margin:0; color:var(--muted);">Abandonó la sala</p>
+      <div class="modal-actions">
+        <button id="retryBtn" class="btn btn-primary" type="button">Reintentar</button>
+        <button id="casesBtn" class="btn btn-ghost" type="button">Casos</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const PATIENTS = [
-      {
-        id: "vera",
-        emoji: "🎹",
-        tag: "Escena · Música",
-        name: "Vera",
-        title: "La Pianista Muda",
-        superficial: "Solo toca notas si nadie está en la habitación.",
-        secret: "Prometió no volver a actuar tras el abucheo en el que su padre no la defendió.",
-        objective: "Que acepte tocar una pieza corta con la puerta entreabierta sin exigir que te vayas.",
-        opening: "Si te quedas mirando las teclas, no va a salir ni un acorde."
-      },
-      {
-        id: "tomas",
-        emoji: "🕰️",
-        tag: "Escena · Tiempo",
-        name: "Tomás",
-        title: "El Relojero sin Mañana",
-        superficial: "Atrasa todos los relojes de su casa diez minutos.",
-        secret: "Intenta revivir la última conversación de paz con su hermana antes de mudarse.",
-        objective: "Que reconozca qué conversación está intentando retener.",
-        opening: "Son las once y cincuenta... otra vez. Mejor no corras el minutero."
-      },
-      {
-        id: "nadia",
-        emoji: "📷",
-        tag: "Escena · Imagen",
-        name: "Nadia",
-        title: "La Fotógrafa de Espaldas",
-        superficial: "Se niega a fotografiar rostros desde hace un año.",
-        secret: "Borró por error la última foto de su abuela y siente culpa por no haberla mirado de frente.",
-        objective: "Que hable de la culpa detrás del objetivo sin sentirse juzgada.",
-        opening: "Las espaldas no decepcionan a nadie. Los rostros piden demasiado."
-      },
-      {
-        id: "dario",
-        emoji: "🛸",
-        tag: "Escena · Vértigo",
-        name: "Darío",
-        title: "El Astronauta del Sótano",
-        superficial: "Asegura que el suelo de su edificio perdió la gravedad.",
-        secret: "Tras un despido inesperado, anclarse al suelo le da pánico porque siente que perdió el rumbo.",
-        objective: "Que nombre la pérdida real sin ridiculizar su metáfora.",
-        opening: "Agárrate a la mesa. Si sueltas, te vas directo al techo."
-      },
-      {
-        id: "elena",
-        emoji: "🤫",
-        tag: "Escena · Voz",
-        name: "Elena",
-        title: "La Heredera del Silencio",
-        superficial: "Solo habla en susurros desde que ganó un premio literario.",
-        secret: "Teme que su voz real suene pretenciosa y aleje a sus amigos de siempre.",
-        objective: "Que pruebe a subir el volumen en una frase honesta.",
-        opening: "Shhh... si hablo alto, parece que me creo algo."
-      },
-      {
-        id: "hugo",
-        emoji: "✉️",
-        tag: "Escena · Cartas",
-        name: "Hugo",
-        title: "El Cartero sin Destino",
-        superficial: "Guarda trescientas cartas sin repartir en su trastero.",
-        secret: "Muchas son disculpas que nunca se atrevió a firmar cuando se separó de su socio.",
-        objective: "Que elija qué hacer con al menos una carta.",
-        opening: "No están perdidas. Solo están... esperando el momento."
-      }
+      { id: "mateo", gender: "M", emoji: "🍳", name: "Mateo", age: 34, title: "El Chef sin Sabor", superficial: "Pierde el gusto solo cuando cocina para su ex.", secret: "Teme admitir que la relación terminó por falta de escucha.", objective: "Que acepte probar un bocado sin juzgarse.", warning: "No le des recetas ni le digas que exagera.", patience: 120, hair: "#3f2e21", outfit: "#f8fafc", costume: "chef", opening: "Si pruebo esto delante de ti, no sabrá a nada." },
+      { id: "lucas", gender: "M", emoji: "🌙", name: "Lucas", age: 29, title: "El Hombre de las 3:17", superficial: "Se despierta a esa hora sintiendo que olvida algo vital.", secret: "No se atreve a leer la última nota de despedida de su abuelo.", objective: "Que nombre qué teme olvidar.", warning: "No lo ridiculices con horarios.", patience: 105, hair: "#1f2937", outfit: "#312e81", costume: "pajama", opening: "A las 3:17 siempre falta algo en la mesa." },
+      { id: "clara", gender: "F", emoji: "👰", name: "Clara", age: 27, title: "La Novia Fantasma", superficial: "Boda para 120 personas sin querer casarse.", secret: "Aceptó el compromiso para no decepcionar a su familia.", objective: "Que admita su duda en voz alta.", warning: "No la presiones con fechas.", patience: 105, hair: "#7c2d12", outfit: "#fff1f2", costume: "bride", opening: "El salón está reservado, pero yo sigo sin saber por qué." },
+      { id: "iker", gender: "M", emoji: "📹", name: "Iker", age: 22, title: "El Streamer Vacío", superficial: "Siente que deja de existir al apagar la cámara.", secret: "Solo recibe afecto real en el chat en vivo.", objective: "Que tenga un plan para existir también sin cámara.", warning: "No se lo ordenes: descubre qué hay detrás.", patience: 90, hair: "#111827", outfit: "#9b5cff", costume: "streamer", opening: "Cuando apago la cámara... me siento apagado." },
+      { id: "sofia", gender: "F", emoji: "🙏", name: "Sofía", age: 38, title: "El Coleccionista de Disculpas", superficial: "Pide perdón hasta a los muebles.", secret: "Carga con una discusión familiar no resuelta.", objective: "Que distinga culpas reales de automatismos.", warning: "No le digas 'no pasa nada' de golpe.", patience: 105, hair: "#581c87", outfit: "#c084fc", costume: "scarf", opening: "Perdón por ocupar esta silla un minuto más." },
+      { id: "bruno", gender: "M", emoji: "🪙", name: "Bruno", age: 45, title: "El Millonario Tacaño", superficial: "Roba servilletas y duerme en el suelo.", secret: "Asocia gastar con perder el control que tuvo en su infancia.", objective: "Que permita un gasto pequeño sin pánico.", warning: "No le des sermones sobre dinero.", patience: 90, hair: "#475569", outfit: "#1e293b", costume: "tycoon", opening: "El colchón es un lujo innecesario." },
+      { id: "nora", gender: "F", emoji: "🏢", name: "Nora", age: 31, title: "La Doble Vida", superficial: "2 años fingiendo oficina. Vive en biblioteca.", secret: "Le da vergüenza confesar su despido.", objective: "Que comparta la verdad con una persona.", warning: "No la juzgues por la mentira.", patience: 105, hair: "#0f766e", outfit: "#0f172a", costume: "office", opening: "Mi tarjeta de acceso sigue colgada, aunque ya no entre." },
+      { id: "david", gender: "M", emoji: "👻", name: "David", age: 40, title: "El Amigo Invisible", superficial: "Se siente NPC en su grupo.", secret: "Nunca pide espacio ni propone planes propios.", objective: "Que pida algo concreto en la consulta.", warning: "No minimices su soledad.", patience: 90, hair: "#334155", outfit: "#64748b", costume: "hoodie", opening: "Si me callo cinco minutos, nadie nota que falta alguien." },
+      { id: "valeria", gender: "F", emoji: "⏳", name: "Valeria", age: 25, title: "La Reina del Mañana", superficial: "Pospone todo, hasta cartas médicas.", secret: "Evita un diagnóstico por miedo al cambio.", objective: "Que abra el sobre o acepte acompañamiento.", warning: "No la regañes por aplazar.", patience: 120, hair: "#9d174d", outfit: "#fb7185", costume: "beret", opening: "Lo leo mañana. Hoy no toca." },
+      { id: "hugo", gender: "M", emoji: "✒️", name: "Hugo", age: 33, title: "El Perfeccionista Roto", superficial: "Borró una novela de 400 páginas por una coma.", secret: "Cree que si no es perfecto no merece ser leído.", objective: "Que acepte conservar un borrador imperfecto.", warning: "No le exijas reescribirlo.", patience: 105, hair: "#1e293b", outfit: "#334155", costume: "writer", opening: "Una coma mal puesta arruina todo el edificio." }
     ];
 
     const state = {
-      patient: null,
-      trust: 0,
-      tension: 10,
-      patience: 45,
-      history: [],
-      voiceEnabled: true,
-      busy: false,
-      ended: false,
-      timer: null
+      patient: null, trust: 0, tension: 0, patience: 90, maxPatience: 90,
+      history: [], voiceOn: true, busy: false, ended: false, timer: null, voices: []
     };
 
     const gridEl = document.getElementById("caseGrid");
     const sessionEl = document.getElementById("sessionView");
-    const apiStatusEl = document.getElementById("apiStatus");
-    const errorBoxEl = document.getElementById("errorBox");
-    const logEl = document.getElementById("log");
+    const statusEl = document.getElementById("apiStatus");
+    const errorEl = document.getElementById("errorBox");
     const bubbleEl = document.getElementById("bubble");
+    const charSvg = document.getElementById("charSvg");
+    const endModal = document.getElementById("endModal");
     const msgInput = document.getElementById("msgInput");
-    const outcomeBanner = document.getElementById("outcomeBanner");
 
-    function setStatus(text, isError = false) {
-      apiStatusEl.textContent = text;
-      apiStatusEl.classList.toggle("err", isError);
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      state.voices = window.speechSynthesis.getVoices().filter(v => /es/i.test(v.lang));
+    }
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function pickVoice(gender) {
+      const pool = state.voices;
+      if (!pool.length) return null;
+      const femaleHint = /(paulina|lucia|lucía| Helena|elena|monica|mónica|sofia|sofía|ximena|google español|female)/i;
+      const maleHint = /(jorge|diego|carlos|mateo|pablo|enrique|alvaro|álvaro|male)/i;
+      if (gender === "F") {
+        return pool.find(v => femaleHint.test(v.name)) || pool[0];
+      }
+      return pool.find(v => maleHint.test(v.name)) || pool[pool.length - 1];
+    }
+
+    function applyCostume(p) {
+      document.getElementById("outfitBody").setAttribute("fill", p.outfit);
+      document.getElementById("hairShape").setAttribute("fill", p.hair);
+
+      const backHair = document.getElementById("backHair");
+      const hatLayer = document.getElementById("hatLayer");
+      const detail = document.getElementById("outfitDetail");
+
+      backHair.innerHTML = p.gender === "F"
+        ? `<path d="M112 82 C108 116, 114 136, 122 142 L158 142 C166 136, 172 116, 168 82 Z" fill="${p.hair}"/>`
+        : "";
+
+      hatLayer.innerHTML = "";
+      detail.innerHTML = "";
+
+      if (p.costume === "chef") {
+        hatLayer.innerHTML = `<path d="M114 58 C104 34, 130 22, 140 34 C150 22, 176 34, 166 58 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>`;
+        detail.innerHTML = `<rect x="122" y="122" width="36" height="40" rx="6" fill="#e2e8f0"/><line x1="140" y1="122" x2="140" y2="162" stroke="#64748b" stroke-width="2"/>`;
+      } else if (p.costume === "bride") {
+        backHair.innerHTML = `<path d="M104 66 L176 66 L192 156 L88 156 Z" fill="#ffffff" opacity="0.35"/>`;
+        hatLayer.innerHTML = `<path d="M116 56 Q140 44 164 56" fill="none" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>`;
+        detail.innerHTML = `<polygon points="140,122 132,140 140,136 148,140" fill="#fbcfe8"/>`;
+      } else if (p.costume === "streamer") {
+        hatLayer.innerHTML = `
+          <path d="M108 86 C108 42, 172 42, 172 86" fill="none" stroke="#18f2d8" stroke-width="6"/>
+          <rect x="101" y="74" width="14" height="28" rx="6" fill="#ff5c8a"/>
+          <rect x="165" y="74" width="14" height="28" rx="6" fill="#ff5c8a"/>
+          <path d="M168 98 Q162 114 148 112" fill="none" stroke="#18f2d8" stroke-width="3"/>`;
+        detail.innerHTML = `<rect x="124" y="126" width="32" height="10" rx="4" fill="#18f2d8" opacity="0.7"/>`;
+      } else if (p.costume === "pajama") {
+        detail.innerHTML = `<circle cx="140" cy="132" r="3" fill="#ffb84d"/><circle cx="140" cy="146" r="3" fill="#ffb84d"/>`;
+      } else if (p.costume === "scarf") {
+        detail.innerHTML = `<rect x="116" y="112" width="48" height="14" rx="7" fill="#ff5c8a"/>`;
+      } else if (p.costume === "tycoon") {
+        hatLayer.innerHTML = `<rect x="118" y="28" width="44" height="28" rx="4" fill="#0f172a"/><rect x="110" y="54" width="60" height="6" rx="3" fill="#ffb84d"/>`;
+        detail.innerHTML = `<polygon points="140,118 134,132 140,154 146,132" fill="#ffb84d"/>`;
+      } else if (p.costume === "office") {
+        detail.innerHTML = `<polygon points="140,118 135,148 140,158 145,148" fill="#18f2d8"/><rect x="152" y="126" width="10" height="12" rx="2" fill="#f8fafc"/>`;
+      } else if (p.costume === "hoodie") {
+        hatLayer.innerHTML = `<path d="M110 82 C110 46, 170 46, 170 82" fill="none" stroke="#94a3b8" stroke-width="5"/>`;
+        detail.innerHTML = `<line x1="131" y1="120" x2="131" y2="144" stroke="#e2e8f0" stroke-width="2.5"/><line x1="149" y1="120" x2="149" y2="144" stroke="#e2e8f0" stroke-width="2.5"/>`;
+      } else if (p.costume === "beret") {
+        hatLayer.innerHTML = `<ellipse cx="142" cy="52" rx="32" ry="12" fill="#ff5c8a"/><line x1="142" y1="40" x2="146" y2="33" stroke="#ff5c8a" stroke-width="3"/>`;
+      } else if (p.costume === "writer") {
+        hatLayer.innerHTML = `<rect x="118" y="78" width="18" height="11" rx="3" fill="none" stroke="#18f2d8" stroke-width="2"/><rect x="144" y="78" width="18" height="11" rx="3" fill="none" stroke="#18f2d8" stroke-width="2"/><line x1="136" y1="83" x2="144" y2="83" stroke="#18f2d8" stroke-width="2"/>`;
+        detail.innerHTML = `<line x1="162" y1="136" x2="178" y2="110" stroke="#ffb84d" stroke-width="3.5" stroke-linecap="round"/>`;
+      }
+    }
+
+    function setStatus(msg, err = false) {
+      statusEl.textContent = msg;
+      statusEl.classList.toggle("err", err);
     }
 
     function showError(msg) {
-      if (!msg) {
-        errorBoxEl.style.display = "none";
-        errorBoxEl.textContent = "";
-        return;
-      }
-      errorBoxEl.style.display = "block";
-      errorBoxEl.textContent = msg;
+      errorEl.style.display = msg ? "block" : "none";
+      errorEl.textContent = msg || "";
     }
 
     function renderMeters() {
       state.trust = Math.max(0, Math.min(100, state.trust));
       state.tension = Math.max(0, Math.min(100, state.tension));
-      state.patience = Math.max(0, Math.min(60, state.patience));
-
+      state.patience = Math.max(0, Math.min(state.maxPatience, state.patience));
       document.getElementById("trustVal").textContent = `${state.trust}%`;
       document.getElementById("tensionVal").textContent = `${state.tension}%`;
       document.getElementById("patienceVal").textContent = `${state.patience}s`;
-
       document.getElementById("trustBar").style.width = `${state.trust}%`;
       document.getElementById("tensionBar").style.width = `${state.tension}%`;
-      document.getElementById("patienceBar").style.width = `${(state.patience / 60) * 100}%`;
+      document.getElementById("patienceBar").style.width = `${(state.patience / state.maxPatience) * 100}%`;
+      charSvg.classList.toggle("stressed", state.tension >= 50);
     }
 
     function speak(text) {
-      if (!state.voiceEnabled || !("speechSynthesis" in window)) return;
+      if (!state.voiceOn || !("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "es-ES";
-      utter.rate = 0.98;
-      window.speechSynthesis.speak(utter);
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "es-ES";
+      const voice = pickVoice(state.patient?.gender);
+      if (voice) u.voice = voice;
+      u.pitch = state.patient?.gender === "F" ? 1.18 : 0.88;
+      u.rate = 0.98;
+      u.onstart = () => charSvg.classList.add("talking");
+      u.onend = () => charSvg.classList.remove("talking");
+      window.speechSynthesis.speak(u);
     }
 
-    function appendLog(role, text) {
-      const div = document.createElement("div");
-      div.className = `msg ${role}`;
-      div.textContent = text;
-      logEl.appendChild(div);
-      logEl.scrollTop = logEl.scrollHeight;
-    }
-
-    function finishSession(mode, note) {
+    function finishGame(resolved, reason) {
       state.ended = true;
       clearInterval(state.timer);
-      msgInput.disabled = true;
-      document.getElementById("sendBtn").disabled = true;
-      outcomeBanner.textContent = mode === "resolved"
-        ? `Caso resuelto · ${note}`
-        : `Sesión cerrada · ${note}`;
+      charSvg.classList.toggle("gone", !resolved);
+      const grade = document.getElementById("gradeText");
+      grade.textContent = resolved ? "A" : "F";
+      grade.className = `grade ${resolved ? "pass" : "fail"}`;
+      document.getElementById("endTitle").textContent = resolved ? "RESUELTO" : "SUSPENSO";
+      document.getElementById("endReason").textContent = reason;
+      endModal.classList.add("open");
     }
 
     function startTimer() {
@@ -546,51 +437,43 @@
         state.patience -= 1;
         renderMeters();
         if (state.patience <= 0) {
-          finishSession("abandoned", "se agotó el tiempo de consulta");
+          bubbleEl.textContent = "¡Me voy!";
+          finishGame(false, "Abandonó la sala");
         }
       }, 1000);
     }
 
-    function openCase(patient) {
-      state.patient = patient;
-      state.trust = 0;
-      state.tension = 10;
-      state.patience = 45;
-      state.history = [{ role: "model", text: patient.opening }];
-      state.ended = false;
-      state.busy = false;
-
-      msgInput.disabled = false;
-      document.getElementById("sendBtn").disabled = false;
-      outcomeBanner.textContent = "Sesión activa";
+    function openCase(p) {
+      state.patient = p;
+      state.trust = 0; state.tension = 0; state.maxPatience = p.patience; state.patience = p.patience;
+      state.history = [{ role: "model", text: p.opening }];
+      state.ended = false; state.busy = false;
+      endModal.classList.remove("open");
+      charSvg.classList.remove("gone", "talking", "stressed");
       showError("");
 
-      document.getElementById("avatar").textContent = patient.emoji;
-      document.getElementById("patientTitle").textContent = `${patient.name} · ${patient.title}`;
-      document.getElementById("patientSub").textContent = patient.superficial;
-      document.getElementById("objectiveBox").innerHTML = `<strong>Objetivo:</strong> ${patient.objective}`;
-
-      bubbleEl.textContent = patient.opening;
-      logEl.innerHTML = "";
-      appendLog("model", patient.opening);
+      const gLabel = p.gender === "F" ? "Chica" : "Chico";
+      document.getElementById("patientHeader").textContent = `${p.emoji} ${p.title} · ${p.name} (${gLabel})`;
+      document.getElementById("objectiveBox").innerHTML =
+        `🎯 <strong>Objetivo:</strong> ${p.objective}<span class="warn">⚠️ ${p.warning}</span>`;
+      applyCostume(p);
+      bubbleEl.textContent = p.opening;
       renderMeters();
 
       gridEl.style.display = "none";
       sessionEl.classList.add("active");
       startTimer();
-      msgInput.focus();
+      speak(p.opening);
     }
 
     async function sendMessage(text) {
       const clean = text.trim();
       if (!clean || state.busy || state.ended || !state.patient) return;
-
-      state.busy = true;
-      showError("");
-      appendLog("user", clean);
+      state.busy = true; showError("");
       state.history.push({ role: "user", text: clean });
       msgInput.value = "";
-      bubbleEl.textContent = "Pensando...";
+      bubbleEl.textContent = "...";
+      charSvg.classList.add("talking");
 
       try {
         const res = await fetch("/api/chat", {
@@ -600,45 +483,34 @@
             patient: state.patient,
             message: clean,
             history: state.history,
-            state: {
-              trust: state.trust,
-              tension: state.tension,
-              patience: state.patience
-            }
+            state: { trust: state.trust, tension: state.tension, patience: state.patience }
           })
         });
-
         const data = await res.json();
-
         if (!res.ok) {
           setStatus(`Error API ${res.status}`, true);
-          showError(`API ${res.status}: ${typeof data.error === "string" ? data.error : JSON.stringify(data)}`);
+          showError(typeof data.error === "string" ? data.error : JSON.stringify(data));
           bubbleEl.textContent = state.history[state.history.length - 2]?.text || "...";
           return;
         }
-
         const reply = data.reply || "...";
         setStatus(`Gemini conectado · ${data.model || "ok"}`, false);
         bubbleEl.textContent = reply;
-        appendLog("model", reply);
         state.history.push({ role: "model", text: reply });
-
         state.trust += Number(data.trustDelta) || 0;
         state.tension += Number(data.tensionDelta) || 0;
         state.patience = Math.max(0, state.patience - 2);
         renderMeters();
         speak(reply);
 
-        if (data.resolved || state.trust >= 80) {
-          finishSession("resolved", "vínculo terapéutico alcanzado");
-        } else if (data.abandoned || state.tension >= 90) {
-          finishSession("abandoned", "la tensión superó el límite");
-        }
+        if (data.resolved || state.trust >= 80) finishGame(true, "Vínculo terapéutico logrado");
+        else if (data.abandoned || state.tension >= 90) finishGame(false, "Abandonó la sala");
       } catch (err) {
         setStatus("Error de red", true);
-        showError(err?.message || "No se pudo contactar con /api/chat");
+        showError(err?.message || "Error al contactar con /api/chat");
       } finally {
         state.busy = false;
+        charSvg.classList.remove("talking");
       }
     }
 
@@ -647,9 +519,17 @@
       for (const p of PATIENTS) {
         const card = document.createElement("article");
         card.className = "card";
+        const gLabel = p.gender === "F" ? "Chica" : "Chico";
         card.innerHTML = `
-          <span class="badge">${p.emoji} ${p.tag}</span>
-          <h2>${p.name} · ${p.title}</h2>
+          <div class="card-top">
+            <span class="emoji-box">${p.emoji}</span>
+            <div class="pills">
+              <span class="gender-pill">${gLabel}</span>
+              <span class="time-pill">⏱ ${p.patience} s</span>
+            </div>
+          </div>
+          <h2>${p.title}</h2>
+          <div class="meta">${p.name}, ${p.age}</div>
           <p>${p.superficial}</p>
         `;
         card.addEventListener("click", () => openCase(p));
@@ -657,30 +537,29 @@
       }
     }
 
-    document.getElementById("chatForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      sendMessage(msgInput.value);
-    });
-
+    document.getElementById("chatForm").addEventListener("submit", (e) => { e.preventDefault(); sendMessage(msgInput.value); });
     document.getElementById("backBtn").addEventListener("click", () => {
-      clearInterval(state.timer);
+      clearInterval(state.timer); window.speechSynthesis?.cancel();
+      sessionEl.classList.remove("active"); gridEl.style.display = "grid";
+    });
+    document.getElementById("voiceBtn").addEventListener("click", (e) => {
+      state.voiceOn = !state.voiceOn;
+      e.target.textContent = state.voiceOn ? "🔊 Voz ON" : "🔇 Voz OFF";
+      if (!state.voiceOn) window.speechSynthesis?.cancel();
+    });
+    document.getElementById("muteBtn").addEventListener("click", () => {
+      state.voiceOn = false;
+      document.getElementById("voiceBtn").textContent = "🔇 Voz OFF";
       window.speechSynthesis?.cancel();
+    });
+    document.getElementById("toggleTextBtn").addEventListener("click", () => msgInput.focus());
+    document.getElementById("demoAbandon").addEventListener("click", () => finishGame(false, "Abandonó la sala"));
+    document.getElementById("demoResolve").addEventListener("click", () => finishGame(true, "Caso resuelto"));
+    document.getElementById("retryBtn").addEventListener("click", () => openCase(state.patient));
+    document.getElementById("casesBtn").addEventListener("click", () => {
+      endModal.classList.remove("open");
       sessionEl.classList.remove("active");
       gridEl.style.display = "grid";
-    });
-
-    document.getElementById("voiceToggle").addEventListener("click", (e) => {
-      state.voiceEnabled = !state.voiceEnabled;
-      e.target.textContent = `Voz: ${state.voiceEnabled ? "ON" : "OFF"}`;
-      if (!state.voiceEnabled) window.speechSynthesis?.cancel();
-    });
-
-    document.getElementById("forceResolve").addEventListener("click", () => {
-      finishSession("resolved", "marcado manualmente");
-    });
-
-    document.getElementById("forceAbandon").addEventListener("click", () => {
-      finishSession("abandoned", "cerrado manualmente");
     });
 
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -688,18 +567,16 @@
     if (SpeechRec) {
       const rec = new SpeechRec();
       rec.lang = "es-ES";
-      rec.interimResults = false;
       micBtn.addEventListener("click", () => {
         if (state.ended || state.busy) return;
+        micBtn.classList.add("listening");
         rec.start();
       });
+      rec.onend = () => micBtn.classList.remove("listening");
       rec.onresult = (ev) => {
-        const transcript = ev.results?.[0]?.[0]?.transcript || "";
-        if (transcript) sendMessage(transcript);
+        const t = ev.results?.[0]?.[0]?.transcript || "";
+        if (t) sendMessage(t);
       };
-    } else {
-      micBtn.style.opacity = "0.5";
-      micBtn.title = "Micrófono no soportado en este navegador";
     }
 
     renderGrid();
