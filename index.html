@@ -669,7 +669,7 @@
       gridEl.style.display = "grid";
     });
 
-    document.getElementBy    document.getElementById("voiceToggle").addEventListener("click", (e) => {
+    document.getElementById("voiceToggle").addEventListener("click", (e) => {
       state.voiceEnabled = !state.voiceEnabled;
       e.target.textContent = `Voz: ${state.voiceEnabled ? "ON" : "OFF"}`;
       if (!state.voiceEnabled) window.speechSynthesis?.cancel();
@@ -677,7 +677,11 @@
 
     document.getElementById("forceResolve").addEventListener("click", () => {
       finishSession("resolved", "marcado manualmente");
-    }
+    });
+
+    document.getElementById("forceAbandon").addEventListener("click", () => {
+      finishSession("abandoned", "cerrado manualmente");
+    });
 
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     const micBtn = document.getElementById("micBtn");
@@ -702,4 +706,3 @@
   </script>
 </body>
 </html>
-
