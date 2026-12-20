@@ -669,4 +669,37 @@
       gridEl.style.display = "grid";
     });
 
-    document.getElementBy
+    document.getElementBy    document.getElementById("voiceToggle").addEventListener("click", (e) => {
+      state.voiceEnabled = !state.voiceEnabled;
+      e.target.textContent = `Voz: ${state.voiceEnabled ? "ON" : "OFF"}`;
+      if (!state.voiceEnabled) window.speechSynthesis?.cancel();
+    });
+
+    document.getElementById("forceResolve").addEventListener("click", () => {
+      finishSession("resolved", "marcado manualmente");
+    }
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const micBtn = document.getElementById("micBtn");
+    if (SpeechRec) {
+      const rec = new SpeechRec();
+      rec.lang = "es-ES";
+      rec.interimResults = false;
+      micBtn.addEventListener("click", () => {
+        if (state.ended || state.busy) return;
+        rec.start();
+      });
+      rec.onresult = (ev) => {
+        const transcript = ev.results?.[0]?.[0]?.transcript || "";
+        if (transcript) sendMessage(transcript);
+      };
+    } else {
+      micBtn.style.opacity = "0.5";
+      micBtn.title = "Micrófono no soportado en este navegador";
+    }
+
+    renderGrid();
+  </script>
+</body>
+</html>
+
